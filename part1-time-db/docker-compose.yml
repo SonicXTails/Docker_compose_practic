@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  time-db:
+    build: .
+    image: local/time-db:latest
+    container_name: time-db
+    environment:
+      - DB_PATH=/data/time.db
+      - INTERVAL_SECONDS=2
+    volumes:
+      - time_db_data:/data
+    restart: unless-stopped
+volumes:
+  time_db_data:
+    driver: local

@@ -1,0 +1,47 @@
+
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: timeapp-api
+    depends_on:
+      - mysql
+    ports:
+      - "5555:5000" # фронтенд ждёт API на 5555, внутри контейнера API на 5000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: timeapp-frontend
+    ports:
+      - "8088:80"
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8
+    container_name: timeapp-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=time_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306" # чтобы не конфликтовать с локальным MySQL
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:4
+    container_name: timeapp-adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local

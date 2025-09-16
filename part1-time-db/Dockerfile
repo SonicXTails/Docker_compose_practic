@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY app.py ./
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+ENV DB_PATH=/data/time.db
+ENV INTERVAL_SECONDS=5
+
+VOLUME ["/data"]
+
+CMD ["python", "app.py"]
